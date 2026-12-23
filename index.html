@@ -7,12 +7,12 @@
 <body>
 
 <style>
-body{background:rgb(226,224,224)}
+body{background:rgb(226,224,224);overflow-x:hidden;font-family:system-ui,sans-serif;text-align:center}
 
 .car{
   position:absolute;
   top:200px;
-  width:200px;
+  width:min(200px, 80vw);
   height:80px;
   background:#5f1b2e;
   border-radius:10px;
@@ -50,17 +50,18 @@ body{background:rgb(226,224,224)}
 
 @keyframes drive{
   from{left:0px}
-  to{left:100%}
+  to{left:100%; transform:translateX(-100%)}
 }
 
 @keyframes spin{
   to{transform:rotate(360deg)}
 }
+@media(prefers-reduced-motion:reduce){.car,.wheel{animation:none}}
 </style>
 
 
 <p>
- <center> <h3>Moving car animation</h3></center>
+ <h1>Moving car animation</h1>
 </p>
 <div class="car">
   <div class="wheel w1">
