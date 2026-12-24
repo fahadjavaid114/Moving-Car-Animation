@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Moving Car Animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"></head>
+<body>
+
+<style>
+body{background:rgb(226,224,224);overflow-x:hidden;font-family:system-ui,sans-serif;text-align:center}
+
+.car{
+  position:absolute;
+  top:200px;
+  width:min(200px, 80vw);
+  height:80px;
+  background:#5f1b2e;
+  border-radius:10px;
+  animation:drive 7s linear infinite;
+}
+
+.wheel{
+  width:34px;
+  height:34px;
+  background:#333;
+  border-radius:50%;
+  position:absolute;
+  bottom:-14px;
+  animation:spin 1s linear infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.w1{left:15px}
+.w2{right:15px}
+
+.dot{
+  width:4px;
+  height:4px;
+  background:#fff;
+  position:absolute;
+}
+
+.wheel .dot1{top:2px; left:50%; transform:translateX(-50%)}
+.wheel .dot2{top:50%; right:2px; transform:translateY(-50%)}
+.wheel .dot3{bottom:2px; left:50%; transform:translateX(-50%)}
+.wheel .dot4{top:50%; left:2px; transform:translateY(-50%)}
+.wheel .dot5{top:50%; left:50%; transform:translate(-50%,-50%)}
+
+@keyframes drive{
+  from{left:0px}
+  to{left:100%; transform:translateX(-100%)}
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){.car,.wheel{animation:none}}
+</style>
+
+
+<p>
+ <h1>Moving car animation</h1>
+</p>
+<div class="car">
+  <div class="wheel w1">
+    <div class="dot dot1"></div>
+    <div class="dot dot2"></div>
+    <div class="dot dot3"></div>
+    <div class="dot dot4"></div>
+    <div class="dot dot5"></div>
+  </div>
+  <div class="wheel w2">
+    <div class="dot dot1"></div>
+    <div class="dot dot2"></div>
+    <div class="dot dot3"></div>
+    <div class="dot dot4"></div>
+    <div class="dot dot5"></div>
+  </div>
+</div>
+
+</body>
+
+</html>
